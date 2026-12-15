@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-funadaiku-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiFunadaiku",
+  "ontologySha256": "82e9ee45211ba5524422d66f34d7ea4e0ba7a44dc02621a37ca1367597a88ca1",
+  "ontologyMetadataSha256": "098ee6541ececc258e0e86d70b35d158eb3cd80566a607ce26c99a322cabe4d5",
+  "sdkTreeSha256": "ba9e16cf0839b557e98d986591e595e58361408f6b219d1fa2fd17e6365b77a3",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "f267e42fdb8e6ff4af30ab4bda7ade5eb8d33b042edef7e63162e002b679582e"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "a5b744220f473169aa95e799097f1ed691735cda00f28969d65e22cbc7f6b26f"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "bb7cb48e98cc2d27eea999afefc29bc054560f81bc159c004deb064a735187d7"
+    },
+    {
+      "path": "sdk/ontology/actions/approveVesselDesign.ts",
+      "sha256": "42e45c256a83e8c3253ac6003453b6d043048ec51c4a31eee7c7505fff8db153"
+    },
+    {
+      "path": "sdk/ontology/actions/auditShipyardCellDecarbonization.ts",
+      "sha256": "411b3d18e1e33aa0270a6bb24dc1d38265d7702af134d2c7db70c175d15bf94b"
+    },
+    {
+      "path": "sdk/ontology/actions/certifyGrandBlockNdt.ts",
+      "sha256": "49f86ba7120a486a01adbe67b1f88090f1d5d01923f21b4e5cf146efa205821d"
+    },
+    {
+      "path": "sdk/ontology/actions/commissionFleetVessel.ts",
+      "sha256": "b238eb0271a5cbad8d92db3d2d688cd0deb7d64940e8088e4d4239904d82ab84"
+    },
+    {
+      "path": "sdk/ontology/actions/integratePowertrainAssembly.ts",
+      "sha256": "3d07beee241bf8b13cb85a54218b1e227e73a098798f2a5befb1b69c7eae8c97"
+    },
+    {
+      "path": "sdk/ontology/actions/recordSeaTrialOutcome.ts",
+      "sha256": "cc7675682b73ae12629c05c747749e8db15c526b6d8693f449ee6dcfbc5ac5eb"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "e92d43a9a9213f7684ee3adcd5f51c39b00d4696ec669230ffbbb849c62e5414"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "e18ea174cc7f5fc8546b99c4339f2e80689030cfb28aae7b4f0d506d9e6e8a60"
+    },
+    {
+      "path": "sdk/ontology/objects/FleetVessel.ts",
+      "sha256": "74eaca080c480184dffc7370b24940cfd622c33651483aae05889c4d90ca278c"
+    },
+    {
+      "path": "sdk/ontology/objects/GrandBlock.ts",
+      "sha256": "237a6867e468f6998ca23c66f4831400d255ecab5f570a9a954b9608173c22f3"
+    },
+    {
+      "path": "sdk/ontology/objects/PowertrainAssembly.ts",
+      "sha256": "20a6d3fec1ccff6fbb6199405c3cb256f8fcb887ca8eeed94bcd8af366fea531"
+    },
+    {
+      "path": "sdk/ontology/objects/SeaTrialRecord.ts",
+      "sha256": "c7dccc9339cc9efaab03bf03f329a2f854ce0268420931a7cc75c42573b95981"
+    },
+    {
+      "path": "sdk/ontology/objects/ShipyardCell.ts",
+      "sha256": "a760cc4cb9ee2b054c338e9259c85ab0045a7d1ed15b561fc82af44b9edbea73"
+    },
+    {
+      "path": "sdk/ontology/objects/VesselDesign.ts",
+      "sha256": "f14f27ebe3115bb387c1448d1e5e1dcc2c192ed5b9ed63d346482b6e80184852"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
