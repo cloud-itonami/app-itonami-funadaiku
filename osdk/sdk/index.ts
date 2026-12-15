@@ -1,0 +1,26 @@
+export {
+  approveVesselDesign,
+  auditShipyardCellDecarbonization,
+  certifyGrandBlockNdt,
+  commissionFleetVessel,
+  integratePowertrainAssembly,
+  recordSeaTrialOutcome,
+} from './ontology/actions.js';
+export * as $Actions from './ontology/actions.js';
+export {} from './ontology/agents.js';
+export * as $Agents from './ontology/agents.js';
+export { DomainGovernedArtifact } from './ontology/interfaces.js';
+export * as $Interfaces from './ontology/interfaces.js';
+export {
+  FleetVessel,
+  GrandBlock,
+  PowertrainAssembly,
+  SeaTrialRecord,
+  ShipyardCell,
+  VesselDesign,
+} from './ontology/objects.js';
+export * as $Objects from './ontology/objects.js';
+export {} from './ontology/queries.js';
+export * as $Queries from './ontology/queries.js';
+export { $osdkMetadata } from './OntologyMetadata.js';
+export { $branch, $ontologyRid } from './OntologyMetadata.js';
