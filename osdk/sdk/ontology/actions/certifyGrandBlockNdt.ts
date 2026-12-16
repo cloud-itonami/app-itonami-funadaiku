@@ -17,6 +17,12 @@ export namespace certifyGrandBlockNdt {
       nullable: false;
       type: 'string';
     };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,11 +47,17 @@ export namespace certifyGrandBlockNdt {
       nullable: false;
       type: 'string';
     };
-    fabricationDate: {
-      displayName: 'FabricationDate';
+    fabricatedAt: {
+      displayName: 'FabricatedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    fabricationStage: {
+      displayName: 'FabricationStage';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'string';
     };
     governanceStatus: {
       displayName: 'GovernanceStatus';
@@ -53,22 +65,28 @@ export namespace certifyGrandBlockNdt {
       nullable: false;
       type: 'string';
     };
-    isDecarbonizationCertified: {
-      displayName: 'IsDecarbonizationCertified';
+    ndtInspectionPassed: {
+      displayName: 'NdtInspectionPassed';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'boolean';
     };
-    ndtPassRate: {
-      displayName: 'NdtPassRate';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     steelMassTonnes: {
       displayName: 'SteelMassTonnes';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'double';
     };
     updatedAt: {
@@ -83,19 +101,15 @@ export namespace certifyGrandBlockNdt {
       nullable: false;
       type: 'string';
     };
-    weldSeamCount: {
-      displayName: 'WeldSeamCount';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
-    };
   };
 
   /**
-   * Records NDT inspection results and certifies the grand block for further assembly.
+   * Certifies that a grand block has passed non-destructive testing inspection, updating ndtInspectionPassed and advancing the fabrication stage.
    */
   export interface Params {
     readonly blockId: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -105,27 +119,29 @@ export namespace certifyGrandBlockNdt {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly fabricationDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly fabricatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly fabricationStage: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isDecarbonizationCertified?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ndtInspectionPassed: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly ndtPassRate?: ActionParam.PrimitiveType<'double'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly steelMassTonnes: ActionParam.PrimitiveType<'double'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly steelMassTonnes?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly weldSeamCount?: ActionParam.PrimitiveType<'integer'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Records NDT inspection results and certifies the grand block for further assembly.
+     * Certifies that a grand block has passed non-destructive testing inspection, updating ndtInspectionPassed and advancing the fabrication stage.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: certifyGrandBlockNdt.Params,
@@ -140,30 +156,32 @@ export namespace certifyGrandBlockNdt {
 }
 
 /**
- * Records NDT inspection results and certifies the grand block for further assembly.
+ * Certifies that a grand block has passed non-destructive testing inspection, updating ndtInspectionPassed and advancing the fabrication stage.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} blockId
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"timestamp">} fabricationDate
+ * @param {ActionParam.PrimitiveType<"timestamp">} [fabricatedAt]
+ * @param {ActionParam.PrimitiveType<"string">} fabricationStage
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isDecarbonizationCertified]
- * @param {ActionParam.PrimitiveType<"double">} [ndtPassRate]
- * @param {ActionParam.PrimitiveType<"double">} steelMassTonnes
+ * @param {ActionParam.PrimitiveType<"boolean">} ndtInspectionPassed
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} [steelMassTonnes]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"integer">} [weldSeamCount]
  */
 export interface certifyGrandBlockNdt extends ActionDefinition<certifyGrandBlockNdt.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'certifyGrandBlockNdt';
-    description: 'Records NDT inspection results and certifies the grand block for further assembly.';
+    description: 'Certifies that a grand block has passed non-destructive testing inspection, updating ndtInspectionPassed and advancing the fabrication stage.';
     displayName: 'Certify Grand Block NDT';
     modifiedEntities: {
       GrandBlock: {

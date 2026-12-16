@@ -23,6 +23,12 @@ export namespace integratePowertrainAssembly {
       nullable: false;
       type: 'double';
     };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -50,7 +56,7 @@ export namespace integratePowertrainAssembly {
     fuelCellOutputKw: {
       displayName: 'FuelCellOutputKw';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'double';
     };
     governanceStatus: {
@@ -59,22 +65,34 @@ export namespace integratePowertrainAssembly {
       nullable: false;
       type: 'string';
     };
-    integrationDate: {
-      displayName: 'IntegrationDate';
+    integratedAt: {
+      displayName: 'IntegratedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    isCertified: {
-      displayName: 'IsCertified';
+    integrationComplete: {
+      displayName: 'IntegrationComplete';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    solarCapacityKw: {
-      displayName: 'SolarCapacityKw';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    solarArrayKwp: {
+      displayName: 'SolarArrayKwp';
+      multiplicity: false;
+      nullable: true;
       type: 'double';
     };
     updatedAt: {
@@ -92,12 +110,14 @@ export namespace integratePowertrainAssembly {
   };
 
   /**
-   * Completes powertrain integration and triggers certification workflow for the assembly.
+   * Records completion of powertrain integration into a vessel hull, setting integrationComplete to true.
    */
   export interface Params {
     readonly assemblyId: ActionParam.PrimitiveType<'string'>;
 
     readonly batteryCapacityKwh: ActionParam.PrimitiveType<'double'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -107,15 +127,19 @@ export namespace integratePowertrainAssembly {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly fuelCellOutputKw?: ActionParam.PrimitiveType<'double'> | null;
+    readonly fuelCellOutputKw: ActionParam.PrimitiveType<'double'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly integrationDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly integratedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly isCertified?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly integrationComplete?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly solarCapacityKw: ActionParam.PrimitiveType<'double'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly solarArrayKwp?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace integratePowertrainAssembly {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Completes powertrain integration and triggers certification workflow for the assembly.
+     * Records completion of powertrain integration into a vessel hull, setting integrationComplete to true.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: integratePowertrainAssembly.Params,
@@ -140,7 +164,7 @@ export namespace integratePowertrainAssembly {
 }
 
 /**
- * Completes powertrain integration and triggers certification workflow for the assembly.
+ * Records completion of powertrain integration into a vessel hull, setting integrationComplete to true.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
@@ -148,22 +172,25 @@ export namespace integratePowertrainAssembly {
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} assemblyId
  * @param {ActionParam.PrimitiveType<"double">} batteryCapacityKwh
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"double">} [fuelCellOutputKw]
+ * @param {ActionParam.PrimitiveType<"double">} fuelCellOutputKw
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [integrationDate]
- * @param {ActionParam.PrimitiveType<"boolean">} [isCertified]
- * @param {ActionParam.PrimitiveType<"double">} solarCapacityKw
+ * @param {ActionParam.PrimitiveType<"timestamp">} [integratedAt]
+ * @param {ActionParam.PrimitiveType<"boolean">} [integrationComplete]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} [solarArrayKwp]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface integratePowertrainAssembly extends ActionDefinition<integratePowertrainAssembly.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'integratePowertrainAssembly';
-    description: 'Completes powertrain integration and triggers certification workflow for the assembly.';
+    description: 'Records completion of powertrain integration into a vessel hull, setting integrationComplete to true.';
     displayName: 'Integrate Powertrain Assembly';
     modifiedEntities: {
       PowertrainAssembly: {

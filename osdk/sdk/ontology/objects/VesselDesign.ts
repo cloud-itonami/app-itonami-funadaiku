@@ -2,6 +2,9 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { GrandBlock } from './GrandBlock.js';
+import type { PowertrainAssembly } from './PowertrainAssembly.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,31 +20,48 @@ import type {
 
 export namespace VesselDesign {
   export type PropertyKeys =
-    | 'autonomyLevel'
+    | 'autonomyClass'
+    | 'beamMeters'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'deadweightTonnes'
-    | 'designRevision'
+    | 'designApproved'
+    | 'designId'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hullDesignId'
-    | 'isApproved'
-    | 'powertrainArchitecture'
+    | 'hullLengthMeters'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly grandBlocks: GrandBlock.ObjectSet;
+    readonly powertrainAssemblies: PowertrainAssembly.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AutonomyLevel'
+     *   display name: 'AutonomyClass'
      */
-    readonly autonomyLevel: $PropType['integer'] | undefined;
+    readonly autonomyClass: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'BeamMeters'
+     */
+    readonly beamMeters: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -51,15 +71,15 @@ export namespace VesselDesign {
     /**
      *   property status: active
      *
-     *   display name: 'DeadweightTonnes'
+     *   display name: 'DesignApproved'
      */
-    readonly deadweightTonnes: $PropType['double'] | undefined;
+    readonly designApproved: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DesignRevision'
+     *   display name: 'DesignId'
      */
-    readonly designRevision: $PropType['string'] | undefined;
+    readonly designId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -87,21 +107,21 @@ export namespace VesselDesign {
     /**
      *   property status: active
      *
-     *   display name: 'HullDesignId'
+     *   display name: 'HullLengthMeters'
      */
-    readonly hullDesignId: $PropType['string'] | undefined;
+    readonly hullLengthMeters: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsApproved'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isApproved: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PowertrainArchitecture'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly powertrainArchitecture: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +164,7 @@ export interface VesselDesign extends $ObjectTypeDefinition {
     strictProps: VesselDesign.StrictProps;
     requiredProps: 'entityId';
     apiName: 'VesselDesign';
-    description: 'A zero-emission autonomous cargo ship design specification including hull geometry, powertrain architecture, and autonomy system requirements.';
+    description: 'A governed vessel design artifact specifying hull geometry, powertrain topology, and autonomy class for a zero-emission cargo ship.';
     displayName: 'Vessel Design';
     icon: {
       type: 'blueprint';
@@ -153,13 +173,16 @@ export interface VesselDesign extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       grandBlocks: $ObjectMetadata.Link<GrandBlock, true>;
+      powertrainAssemblies: $ObjectMetadata.Link<PowertrainAssembly, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -168,9 +191,21 @@ export interface VesselDesign extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AutonomyLevel'
+       *   display name: 'AutonomyClass'
        */
-      autonomyLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      autonomyClass: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'BeamMeters'
+       */
+      beamMeters: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,15 +215,15 @@ export interface VesselDesign extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DeadweightTonnes'
+       *   display name: 'DesignApproved'
        */
-      deadweightTonnes: $PropertyDef<'double', 'nullable', 'single'>;
+      designApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DesignRevision'
+       *   display name: 'DesignId'
        */
-      designRevision: $PropertyDef<'string', 'nullable', 'single'>;
+      designId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,21 +251,21 @@ export interface VesselDesign extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HullDesignId'
+       *   display name: 'HullLengthMeters'
        */
-      hullDesignId: $PropertyDef<'string', 'nullable', 'single'>;
+      hullLengthMeters: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsApproved'
+       *   display name: 'OntologyVerificationState'
        */
-      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PowertrainArchitecture'
+       *   display name: 'RepositoryAnchorId'
        */
-      powertrainArchitecture: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

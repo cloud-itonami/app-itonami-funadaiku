@@ -2,121 +2,141 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology cloud.itonami.funadaikushipwright.ontology
+(ontology cloud.itonami.funadaikushipbuilding.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-funadaiku")
-  (:iri-base "https://itonami.cloud/ns/funadaiku-shipwright#")
+  (:iri-base "https://itonami.cloud/ns/funadaiku-shipbuilding#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :funadaiku-shipwright/VesselDesign
+  (class :funadaiku-shipbuilding/VesselDesign
     (:extends [:kotoba/Resource])
-    (:implements [:funadaiku-shipwright/DomainGovernedArtifact])
-    (:primary-key :funadaiku-shipwright/entityId)
-    (:required [:funadaiku-shipwright/entityId :funadaiku-shipwright/hullDesignId :funadaiku-shipwright/deadweightTonnes :funadaiku-shipwright/autonomyLevel :funadaiku-shipwright/powertrainArchitecture :funadaiku-shipwright/designRevision :funadaiku-shipwright/isApproved])
-    (:invariant "A VesselDesign must have powertrainArchitecture containing no fossil-fuel reference and autonomyLevel >= 3 before approval.")
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :funadaiku-shipbuilding/entityId)
+    (:required [:funadaiku-shipbuilding/entityId :funadaiku-shipbuilding/designId :funadaiku-shipbuilding/hullLengthMeters :funadaiku-shipbuilding/beamMeters :funadaiku-shipbuilding/autonomyClass :funadaiku-shipbuilding/designApproved])
+    (:invariant "A VesselDesign may only be approved when all linked GrandBlocks have ndtInspectionPassed equal to true and all linked PowertrainAssemblies h")
     (:meaning "governor"))
 
-  (class :funadaiku-shipwright/GrandBlock
+  (class :funadaiku-shipbuilding/GrandBlock
     (:extends [:kotoba/Resource])
-    (:implements [:funadaiku-shipwright/DomainGovernedArtifact])
-    (:primary-key :funadaiku-shipwright/entityId)
-    (:required [:funadaiku-shipwright/entityId :funadaiku-shipwright/blockId :funadaiku-shipwright/fabricationDate :funadaiku-shipwright/steelMassTonnes :funadaiku-shipwright/weldSeamCount :funadaiku-shipwright/ndtPassRate :funadaiku-shipwright/isDecarbonizationCertified])
-    (:invariant "A GrandBlock cannot transition to assembly-ready state unless ndtPassRate equals 1.0 and isDecarbonizationCertified is true.")
-    (:meaning "state-machine"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :funadaiku-shipbuilding/entityId)
+    (:required [:funadaiku-shipbuilding/entityId :funadaiku-shipbuilding/blockId :funadaiku-shipbuilding/fabricationStage :funadaiku-shipbuilding/ndtInspectionPassed :funadaiku-shipbuilding/steelMassTonnes :funadaiku-shipbuilding/fabricatedAt])
+    (:invariant "A GrandBlock cannot advance its fabricationStage beyond ndt-passed unless the steelMassTonnes property is within the design-specified tolera")
+    (:meaning "attestation"))
 
-  (class :funadaiku-shipwright/PowertrainAssembly
+  (class :funadaiku-shipbuilding/PowertrainAssembly
     (:extends [:kotoba/Resource])
-    (:implements [:funadaiku-shipwright/DomainGovernedArtifact])
-    (:primary-key :funadaiku-shipwright/entityId)
-    (:required [:funadaiku-shipwright/entityId :funadaiku-shipwright/assemblyId :funadaiku-shipwright/solarCapacityKw :funadaiku-shipwright/batteryCapacityKwh :funadaiku-shipwright/fuelCellOutputKw :funadaiku-shipwright/integrationDate :funadaiku-shipwright/isCertified])
-    (:invariant "A PowertrainAssembly must satisfy zero-emission constraint: total fossil energy input equals zero across all integration phases.")
-    (:meaning "governor"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :funadaiku-shipbuilding/entityId)
+    (:required [:funadaiku-shipbuilding/entityId :funadaiku-shipbuilding/assemblyId :funadaiku-shipbuilding/batteryCapacityKwh :funadaiku-shipbuilding/fuelCellOutputKw :funadaiku-shipbuilding/solarArrayKwp :funadaiku-shipbuilding/integrationComplete :funadaiku-shipbuilding/integratedAt])
+    (:invariant "A PowertrainAssembly cannot be marked integrationComplete unless batteryCapacityKwh, fuelCellOutputKw, and solarArrayKwp are all strictly po")
+    (:meaning "attestation"))
 
-  (class :funadaiku-shipwright/SeaTrialRecord
+  (class :funadaiku-shipbuilding/SeaTrialRecord
     (:extends [:kotoba/Resource])
-    (:implements [:funadaiku-shipwright/DomainGovernedArtifact])
-    (:primary-key :funadaiku-shipwright/entityId)
-    (:required [:funadaiku-shipwright/entityId :funadaiku-shipwright/trialId :funadaiku-shipwright/trialDate :funadaiku-shipwright/voyageDistanceNm :funadaiku-shipwright/energyConsumedKwh :funadaiku-shipwright/autonomyEngagementRate :funadaiku-shipwright/isTrialPassed])
-    (:invariant "A SeaTrialRecord is considered passed only when isTrialPassed is true and energyConsumedKwh is within the design envelope.")
-    (:meaning "state-machine"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :funadaiku-shipbuilding/entityId)
+    (:required [:funadaiku-shipbuilding/entityId :funadaiku-shipbuilding/trialId :funadaiku-shipbuilding/voyageDistanceNm :funadaiku-shipbuilding/energyConsumedKwh :funadaiku-shipbuilding/autonomyEngaged :funadaiku-shipbuilding/trialCompletedAt])
+    (:invariant "A SeaTrialRecord is valid only when voyageDistanceNm is positive, energyConsumedKwh is non-negative, and trialCompletedAt is after the paren")
+    (:meaning "validator"))
 
-  (class :funadaiku-shipwright/FleetVessel
+  (class :funadaiku-shipbuilding/FleetVessel
     (:extends [:kotoba/Resource])
-    (:implements [:funadaiku-shipwright/DomainGovernedArtifact])
-    (:primary-key :funadaiku-shipwright/entityId)
-    (:required [:funadaiku-shipwright/entityId :funadaiku-shipwright/vesselId :funadaiku-shipwright/commissioningDate :funadaiku-shipwright/currentVoyageId :funadaiku-shipwright/totalEnergyKwh :funadaiku-shipwright/zeroEmissionVerified :funadaiku-shipwright/classCertificationLevel])
-    (:invariant "A FleetVessel cannot be commissioned unless its associated SeaTrialRecord is passed and zeroEmissionVerified is true.")
-    (:meaning "governor"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :funadaiku-shipbuilding/entityId)
+    (:required [:funadaiku-shipbuilding/entityId :funadaiku-shipbuilding/vesselId :funadaiku-shipbuilding/vesselName :funadaiku-shipbuilding/commissionedAt :funadaiku-shipbuilding/operationalStatus :funadaiku-shipbuilding/decarbonizationVerified])
+    (:invariant "A FleetVessel cannot be commissioned unless decarbonizationVerified is true and at least one SeaTrialRecord with autonomyEngaged equal to tr")
+    (:meaning "gate"))
 
-  (class :funadaiku-shipwright/ShipyardCell
+  (class :funadaiku-shipbuilding/ShipyardCell
     (:extends [:kotoba/Resource])
-    (:implements [:funadaiku-shipwright/DomainGovernedArtifact])
-    (:primary-key :funadaiku-shipwright/entityId)
-    (:required [:funadaiku-shipwright/entityId :funadaiku-shipwright/cellId :funadaiku-shipwright/cellType :funadaiku-shipwright/throughputRate :funadaiku-shipwright/lastAuditDate :funadaiku-shipwright/isActive :funadaiku-shipwright/stateMachineVersion])
-    (:invariant "A ShipyardCell must maintain a valid state machine transition path defined in its cljk state machine file.")
-    (:meaning "state-machine"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :funadaiku-shipbuilding/entityId)
+    (:required [:funadaiku-shipbuilding/entityId :funadaiku-shipbuilding/cellId :funadaiku-shipbuilding/cellFunction :funadaiku-shipbuilding/capacityPerDay :funadaiku-shipbuilding/decarbonizationAuditScore :funadaiku-shipbuilding/lastAuditAt])
+    (:invariant "A ShipyardCell's decarbonizationAuditScore must remain above the regulatory floor of 0.85; any audit producing a lower score triggers a prod")
+    (:meaning "invariant"))
 
-  (relation :funadaiku-shipwright/vesselDesignContainsGrandBlock
-    (:from :funadaiku-shipwright/VesselDesign)
-    (:to :funadaiku-shipwright/GrandBlock)
-    (:foreign-key :funadaiku-shipwright/entityId))
+  (relation :funadaiku-shipbuilding/designContainsGrandBlock
+    (:from :funadaiku-shipbuilding/VesselDesign)
+    (:to :funadaiku-shipbuilding/GrandBlock)
+    (:foreign-key :funadaiku-shipbuilding/entityId))
 
-  (relation :funadaiku-shipwright/grandBlockHostsPowertrainAssembly
-    (:from :funadaiku-shipwright/GrandBlock)
-    (:to :funadaiku-shipwright/PowertrainAssembly)
-    (:foreign-key :funadaiku-shipwright/entityId))
+  (relation :funadaiku-shipbuilding/designSpecifiesPowertrain
+    (:from :funadaiku-shipbuilding/VesselDesign)
+    (:to :funadaiku-shipbuilding/PowertrainAssembly)
+    (:foreign-key :funadaiku-shipbuilding/entityId))
 
-  (relation :funadaiku-shipwright/powertrainAssemblyValidatedBySeaTrial
-    (:from :funadaiku-shipwright/PowertrainAssembly)
-    (:to :funadaiku-shipwright/SeaTrialRecord)
-    (:foreign-key :funadaiku-shipwright/entityId))
+  (relation :funadaiku-shipbuilding/vesselUndergoesSeaTrial
+    (:from :funadaiku-shipbuilding/FleetVessel)
+    (:to :funadaiku-shipbuilding/SeaTrialRecord)
+    (:foreign-key :funadaiku-shipbuilding/entityId))
 
-  (relation :funadaiku-shipwright/seaTrialRecordCommissionedVessel
-    (:from :funadaiku-shipwright/SeaTrialRecord)
-    (:to :funadaiku-shipwright/FleetVessel)
-    (:foreign-key :funadaiku-shipwright/entityId))
+  (relation :funadaiku-shipbuilding/shipyardCellProducesBlock
+    (:from :funadaiku-shipbuilding/ShipyardCell)
+    (:to :funadaiku-shipbuilding/GrandBlock)
+    (:foreign-key :funadaiku-shipbuilding/entityId))
 
-  (relation :funadaiku-shipwright/shipyardCellProducesGrandBlock
-    (:from :funadaiku-shipwright/ShipyardCell)
-    (:to :funadaiku-shipwright/GrandBlock)
-    (:foreign-key :funadaiku-shipwright/entityId))
+  (relation :funadaiku-shipbuilding/shipyardCellIntegratesPowertrain
+    (:from :funadaiku-shipbuilding/ShipyardCell)
+    (:to :funadaiku-shipbuilding/PowertrainAssembly)
+    (:foreign-key :funadaiku-shipbuilding/entityId))
 
-  (action :funadaiku-shipwright/approve-vessel-design
-    (:target :funadaiku-shipwright/VesselDesign)
+  (cross-relation :funadaiku-shipbuilding/funadaikuShipbuildingToRepositoryAnchor
+    (:from :funadaiku-shipbuilding/VesselDesign)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :funadaiku-shipbuilding/repositoryAnchorId))
+
+  (cross-relation :funadaiku-shipbuilding/funadaikuShipbuildingToCanonicalParent
+    (:from :funadaiku-shipbuilding/VesselDesign)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :funadaiku-shipbuilding/canonicalTargetId))
+
+  (action :funadaiku-shipbuilding/approve-vessel-design
+    (:target :funadaiku-shipbuilding/VesselDesign)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Marks a vessel design as approved after passing charter gate review and conformance tests."))
+    (:meaning "Approves a vessel design artifact, setting designApproved to true and binding the validation digest for downstream fabrication."))
 
-  (action :funadaiku-shipwright/certify-grand-block-ndt
-    (:target :funadaiku-shipwright/GrandBlock)
+  (action :funadaiku-shipbuilding/certify-grand-block-ndt
+    (:target :funadaiku-shipbuilding/GrandBlock)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Records NDT inspection results and certifies the grand block for further assembly."))
+    (:meaning "Certifies that a grand block has passed non-destructive testing inspection, updating ndtInspectionPassed and advancing the fabrication stage."))
 
-  (action :funadaiku-shipwright/integrate-powertrain-assembly
-    (:target :funadaiku-shipwright/PowertrainAssembly)
+  (action :funadaiku-shipbuilding/integrate-powertrain-assembly
+    (:target :funadaiku-shipbuilding/PowertrainAssembly)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Completes powertrain integration and triggers certification workflow for the assembly."))
+    (:meaning "Records completion of powertrain integration into a vessel hull, setting integrationComplete to true."))
 
-  (action :funadaiku-shipwright/record-sea-trial-outcome
-    (:target :funadaiku-shipwright/SeaTrialRecord)
+  (action :funadaiku-shipbuilding/record-sea-trial-outcome
+    (:target :funadaiku-shipbuilding/SeaTrialRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Logs voyage energy metrics and autonomy engagement data from a completed sea trial."))
+    (:meaning "Records the final outcome of a sea trial including energy consumption, voyage distance, and autonomy engagement status."))
 
-  (action :funadaiku-shipwright/commission-fleet-vessel
-    (:target :funadaiku-shipwright/FleetVessel)
+  (action :funadaiku-shipbuilding/commission-fleet-vessel
+    (:target :funadaiku-shipbuilding/FleetVessel)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Commissiones a vessel into active fleet service after successful launch and trial completion."))
+    (:meaning "Commissiones a completed vessel into the active fleet, setting operationalStatus to active and recording the commissioning timestamp."))
 
-  (action :funadaiku-shipwright/audit-shipyard-cell-decarbonization
-    (:target :funadaiku-shipwright/ShipyardCell)
+  (action :funadaiku-shipbuilding/audit-shipyard-cell-decarbonization
+    (:target :funadaiku-shipbuilding/ShipyardCell)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Runs a decarbonization audit against the cell's production metrics and updates certification status."))
+    (:meaning "Performs a decarbonization audit on a shipyard cell, updating the audit score and timestamp."))
 
 )

@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { GrandBlock } from './GrandBlock.js';
+import type { PowertrainAssembly } from './PowertrainAssembly.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,25 +18,46 @@ import type {
 
 export namespace ShipyardCell {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'capacityPerDay'
+    | 'cellFunction'
     | 'cellId'
-    | 'cellType'
     | 'createdAt'
+    | 'decarbonizationAuditScore'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'lastAuditDate'
-    | 'stateMachineVersion'
-    | 'throughputRate'
+    | 'lastAuditAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly integratedAssemblies: PowertrainAssembly.ObjectSet;
     readonly producedBlocks: GrandBlock.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CapacityPerDay'
+     */
+    readonly capacityPerDay: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CellFunction'
+     */
+    readonly cellFunction: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -45,15 +67,15 @@ export namespace ShipyardCell {
     /**
      *   property status: active
      *
-     *   display name: 'CellType'
-     */
-    readonly cellType: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DecarbonizationAuditScore'
+     */
+    readonly decarbonizationAuditScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -81,27 +103,21 @@ export namespace ShipyardCell {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'LastAuditAt'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly lastAuditAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastAuditDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastAuditDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StateMachineVersion'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly stateMachineVersion: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ThroughputRate'
-     */
-    readonly throughputRate: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +160,7 @@ export interface ShipyardCell extends $ObjectTypeDefinition {
     strictProps: ShipyardCell.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ShipyardCell';
-    description: 'A production cell within the shipyard facility responsible for a specific construction phase such as block fabrication, outfitting, or launch commissioning.';
+    description: 'A shipyard production cell responsible for a specific fabrication or integration process stage.';
     displayName: 'Shipyard Cell';
     icon: {
       type: 'blueprint';
@@ -153,12 +169,13 @@ export interface ShipyardCell extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      integratedAssemblies: $ObjectMetadata.Link<PowertrainAssembly, true>;
       producedBlocks: $ObjectMetadata.Link<GrandBlock, true>;
     };
     pluralDisplayName: '';
@@ -168,21 +185,39 @@ export interface ShipyardCell extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CapacityPerDay'
+       */
+      capacityPerDay: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CellFunction'
+       */
+      cellFunction: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CellId'
        */
       cellId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CellType'
-       */
-      cellType: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DecarbonizationAuditScore'
+       */
+      decarbonizationAuditScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,27 +245,21 @@ export interface ShipyardCell extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'LastAuditAt'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      lastAuditAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastAuditDate'
+       *   display name: 'OntologyVerificationState'
        */
-      lastAuditDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StateMachineVersion'
+       *   display name: 'RepositoryAnchorId'
        */
-      stateMachineVersion: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ThroughputRate'
-       */
-      throughputRate: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
