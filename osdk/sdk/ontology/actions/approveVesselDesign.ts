@@ -11,11 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace approveVesselDesign {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    autonomyLevel: {
-      displayName: 'AutonomyLevel';
+    autonomyClass: {
+      displayName: 'AutonomyClass';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    beamMeters: {
+      displayName: 'BeamMeters';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'double';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -23,16 +35,16 @@ export namespace approveVesselDesign {
       nullable: false;
       type: 'timestamp';
     };
-    deadweightTonnes: {
-      displayName: 'DeadweightTonnes';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    designRevision: {
-      displayName: 'DesignRevision';
+    designApproved: {
+      displayName: 'DesignApproved';
       multiplicity: false;
       nullable: true;
+      type: 'boolean';
+    };
+    designId: {
+      displayName: 'DesignId';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     egressPermitted: {
@@ -59,20 +71,20 @@ export namespace approveVesselDesign {
       nullable: false;
       type: 'string';
     };
-    hullDesignId: {
-      displayName: 'HullDesignId';
+    hullLengthMeters: {
+      displayName: 'HullLengthMeters';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'double';
     };
-    isApproved: {
-      displayName: 'IsApproved';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    powertrainArchitecture: {
-      displayName: 'PowertrainArchitecture';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -92,16 +104,20 @@ export namespace approveVesselDesign {
   };
 
   /**
-   * Marks a vessel design as approved after passing charter gate review and conformance tests.
+   * Approves a vessel design artifact, setting designApproved to true and binding the validation digest for downstream fabrication.
    */
   export interface Params {
-    readonly autonomyLevel: ActionParam.PrimitiveType<'integer'>;
+    readonly autonomyClass?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly beamMeters: ActionParam.PrimitiveType<'double'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly deadweightTonnes: ActionParam.PrimitiveType<'double'>;
+    readonly designApproved?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly designRevision?: ActionParam.PrimitiveType<'string'> | null;
+    readonly designId: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -111,11 +127,11 @@ export namespace approveVesselDesign {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly hullDesignId: ActionParam.PrimitiveType<'string'>;
+    readonly hullLengthMeters: ActionParam.PrimitiveType<'double'>;
 
-    readonly isApproved?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly powertrainArchitecture?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace approveVesselDesign {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a vessel design as approved after passing charter gate review and conformance tests.
+     * Approves a vessel design artifact, setting designApproved to true and binding the validation digest for downstream fabrication.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: approveVesselDesign.Params,
@@ -140,30 +156,32 @@ export namespace approveVesselDesign {
 }
 
 /**
- * Marks a vessel design as approved after passing charter gate review and conformance tests.
+ * Approves a vessel design artifact, setting designApproved to true and binding the validation digest for downstream fabrication.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"integer">} autonomyLevel
+ * @param {ActionParam.PrimitiveType<"string">} [autonomyClass]
+ * @param {ActionParam.PrimitiveType<"double">} beamMeters
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"double">} deadweightTonnes
- * @param {ActionParam.PrimitiveType<"string">} [designRevision]
+ * @param {ActionParam.PrimitiveType<"boolean">} [designApproved]
+ * @param {ActionParam.PrimitiveType<"string">} designId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} hullDesignId
- * @param {ActionParam.PrimitiveType<"boolean">} [isApproved]
- * @param {ActionParam.PrimitiveType<"string">} [powertrainArchitecture]
+ * @param {ActionParam.PrimitiveType<"double">} hullLengthMeters
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface approveVesselDesign extends ActionDefinition<approveVesselDesign.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'approveVesselDesign';
-    description: 'Marks a vessel design as approved after passing charter gate review and conformance tests.';
+    description: 'Approves a vessel design artifact, setting designApproved to true and binding the validation digest for downstream fabrication.';
     displayName: 'Approve Vessel Design';
     modifiedEntities: {
       VesselDesign: {

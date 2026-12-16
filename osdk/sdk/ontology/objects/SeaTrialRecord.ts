@@ -1,7 +1,6 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PowertrainAssembly } from './PowertrainAssembly.js';
 import type { FleetVessel } from './FleetVessel.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -18,32 +17,39 @@ import type {
 
 export namespace SeaTrialRecord {
   export type PropertyKeys =
-    | 'autonomyEngagementRate'
+    | 'autonomyEngaged'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'energyConsumedKwh'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isTrialPassed'
-    | 'trialDate'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'trialCompletedAt'
     | 'trialId'
     | 'updatedAt'
     | 'validationDigest'
     | 'voyageDistanceNm';
 
   export interface Links {
-    readonly commissionedVessels: FleetVessel.ObjectSet;
-    readonly validatedAssembly: $SingleLinkAccessor<PowertrainAssembly>;
+    readonly parentVessel: $SingleLinkAccessor<FleetVessel>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AutonomyEngagementRate'
+     *   display name: 'AutonomyEngaged'
      */
-    readonly autonomyEngagementRate: $PropType['double'] | undefined;
+    readonly autonomyEngaged: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -83,15 +89,21 @@ export namespace SeaTrialRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsTrialPassed'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isTrialPassed: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TrialDate'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly trialDate: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TrialCompletedAt'
+     */
+    readonly trialCompletedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +158,7 @@ export interface SeaTrialRecord extends $ObjectTypeDefinition {
     strictProps: SeaTrialRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SeaTrialRecord';
-    description: 'A recorded sea trial event capturing vessel performance, energy consumption, and autonomous navigation metrics during water testing.';
+    description: 'A governed record of a sea trial event documenting performance, energy consumption, and autonomy behavior.';
     displayName: 'Sea Trial Record';
     icon: {
       type: 'blueprint';
@@ -155,14 +167,13 @@ export interface SeaTrialRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      commissionedVessels: $ObjectMetadata.Link<FleetVessel, true>;
-      validatedAssembly: $ObjectMetadata.Link<PowertrainAssembly, false>;
+      parentVessel: $ObjectMetadata.Link<FleetVessel, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -171,9 +182,15 @@ export interface SeaTrialRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AutonomyEngagementRate'
+       *   display name: 'AutonomyEngaged'
        */
-      autonomyEngagementRate: $PropertyDef<'double', 'nullable', 'single'>;
+      autonomyEngaged: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,15 +230,21 @@ export interface SeaTrialRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsTrialPassed'
+       *   display name: 'OntologyVerificationState'
        */
-      isTrialPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TrialDate'
+       *   display name: 'RepositoryAnchorId'
        */
-      trialDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TrialCompletedAt'
+       */
+      trialCompletedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

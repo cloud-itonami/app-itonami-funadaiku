@@ -17,37 +17,39 @@ import type {
 
 export namespace FleetVessel {
   export type PropertyKeys =
-    | 'classCertificationLevel'
-    | 'commissioningDate'
+    | 'canonicalTargetId'
+    | 'commissionedAt'
     | 'createdAt'
-    | 'currentVoyageId'
+    | 'decarbonizationVerified'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'totalEnergyKwh'
+    | 'ontologyVerificationState'
+    | 'operationalStatus'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
     | 'vesselId'
-    | 'zeroEmissionVerified';
+    | 'vesselName';
 
   export interface Links {
-    readonly trialRecord: $SingleLinkAccessor<SeaTrialRecord>;
+    readonly seaTrialRecords: SeaTrialRecord.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ClassCertificationLevel'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly classCertificationLevel: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CommissioningDate'
+     *   display name: 'CommissionedAt'
      */
-    readonly commissioningDate: $PropType['timestamp'] | undefined;
+    readonly commissionedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -57,9 +59,9 @@ export namespace FleetVessel {
     /**
      *   property status: active
      *
-     *   display name: 'CurrentVoyageId'
+     *   display name: 'DecarbonizationVerified'
      */
-    readonly currentVoyageId: $PropType['string'] | undefined;
+    readonly decarbonizationVerified: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -87,9 +89,21 @@ export namespace FleetVessel {
     /**
      *   property status: active
      *
-     *   display name: 'TotalEnergyKwh'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly totalEnergyKwh: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OperationalStatus'
+     */
+    readonly operationalStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -111,9 +125,9 @@ export namespace FleetVessel {
     /**
      *   property status: active
      *
-     *   display name: 'ZeroEmissionVerified'
+     *   display name: 'VesselName'
      */
-    readonly zeroEmissionVerified: $PropType['boolean'] | undefined;
+    readonly vesselName: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -144,7 +158,7 @@ export interface FleetVessel extends $ObjectTypeDefinition {
     strictProps: FleetVessel.StrictProps;
     requiredProps: 'entityId';
     apiName: 'FleetVessel';
-    description: 'A commissioned zero-emission autonomous cargo vessel operating within the ITONAMI commons fleet.';
+    description: 'A commissioned zero-emission autonomous cargo vessel operating within the funadaiku fleet.';
     displayName: 'Fleet Vessel';
     icon: {
       type: 'blueprint';
@@ -153,13 +167,13 @@ export interface FleetVessel extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      trialRecord: $ObjectMetadata.Link<SeaTrialRecord, false>;
+      seaTrialRecords: $ObjectMetadata.Link<SeaTrialRecord, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -168,15 +182,15 @@ export interface FleetVessel extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ClassCertificationLevel'
+       *   display name: 'CanonicalTargetId'
        */
-      classCertificationLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CommissioningDate'
+       *   display name: 'CommissionedAt'
        */
-      commissioningDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      commissionedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,9 +200,9 @@ export interface FleetVessel extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CurrentVoyageId'
+       *   display name: 'DecarbonizationVerified'
        */
-      currentVoyageId: $PropertyDef<'string', 'nullable', 'single'>;
+      decarbonizationVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,9 +230,21 @@ export interface FleetVessel extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'TotalEnergyKwh'
+       *   display name: 'OntologyVerificationState'
        */
-      totalEnergyKwh: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OperationalStatus'
+       */
+      operationalStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -240,9 +266,9 @@ export interface FleetVessel extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ZeroEmissionVerified'
+       *   display name: 'VesselName'
        */
-      zeroEmissionVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      vesselName: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.FleetVessel';
     status: 'ACTIVE';

@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { GrandBlock } from './GrandBlock.js';
-import type { SeaTrialRecord } from './SeaTrialRecord.js';
+import type { VesselDesign } from './VesselDesign.js';
+import type { ShipyardCell } from './ShipyardCell.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,21 +20,24 @@ export namespace PowertrainAssembly {
   export type PropertyKeys =
     | 'assemblyId'
     | 'batteryCapacityKwh'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'fuelCellOutputKw'
     | 'governanceStatus'
-    | 'integrationDate'
-    | 'isCertified'
-    | 'solarCapacityKw'
+    | 'integratedAt'
+    | 'integrationComplete'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'solarArrayKwp'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly hostBlock: $SingleLinkAccessor<GrandBlock>;
-    readonly seaTrialRecords: SeaTrialRecord.ObjectSet;
+    readonly parentCell: $SingleLinkAccessor<ShipyardCell>;
+    readonly parentDesign: $SingleLinkAccessor<VesselDesign>;
   }
 
   export interface Props {
@@ -50,6 +53,12 @@ export namespace PowertrainAssembly {
      *   display name: 'BatteryCapacityKwh'
      */
     readonly batteryCapacityKwh: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -89,21 +98,33 @@ export namespace PowertrainAssembly {
     /**
      *   property status: active
      *
-     *   display name: 'IntegrationDate'
+     *   display name: 'IntegratedAt'
      */
-    readonly integrationDate: $PropType['timestamp'] | undefined;
+    readonly integratedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsCertified'
+     *   display name: 'IntegrationComplete'
      */
-    readonly isCertified: $PropType['boolean'] | undefined;
+    readonly integrationComplete: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SolarCapacityKw'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly solarCapacityKw: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SolarArrayKwp'
+     */
+    readonly solarArrayKwp: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +167,7 @@ export interface PowertrainAssembly extends $ObjectTypeDefinition {
     strictProps: PowertrainAssembly.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PowertrainAssembly';
-    description: 'Integrated powertrain unit combining wind-assist, solar PV, hydrogen fuel cell, LFP battery storage, and electric pod propulsion.';
+    description: 'A zero-emission powertrain unit combining wind-assist, solar PV, hydrogen fuel-cell, LFP battery, and electric pod propulsion.';
     displayName: 'Powertrain Assembly';
     icon: {
       type: 'blueprint';
@@ -155,14 +176,14 @@ export interface PowertrainAssembly extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      hostBlock: $ObjectMetadata.Link<GrandBlock, false>;
-      seaTrialRecords: $ObjectMetadata.Link<SeaTrialRecord, true>;
+      parentCell: $ObjectMetadata.Link<ShipyardCell, false>;
+      parentDesign: $ObjectMetadata.Link<VesselDesign, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -180,6 +201,12 @@ export interface PowertrainAssembly extends $ObjectTypeDefinition {
        *   display name: 'BatteryCapacityKwh'
        */
       batteryCapacityKwh: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -219,21 +246,33 @@ export interface PowertrainAssembly extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IntegrationDate'
+       *   display name: 'IntegratedAt'
        */
-      integrationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      integratedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsCertified'
+       *   display name: 'IntegrationComplete'
        */
-      isCertified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      integrationComplete: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SolarCapacityKw'
+       *   display name: 'OntologyVerificationState'
        */
-      solarCapacityKw: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SolarArrayKwp'
+       */
+      solarArrayKwp: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { VesselDesign } from './VesselDesign.js';
-import type { PowertrainAssembly } from './PowertrainAssembly.js';
 import type { ShipyardCell } from './ShipyardCell.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -20,23 +19,24 @@ import type {
 export namespace GrandBlock {
   export type PropertyKeys =
     | 'blockId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'fabricationDate'
+    | 'fabricatedAt'
+    | 'fabricationStage'
     | 'governanceStatus'
-    | 'isDecarbonizationCertified'
-    | 'ndtPassRate'
+    | 'ndtInspectionPassed'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'steelMassTonnes'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'weldSeamCount';
+    | 'validationDigest';
 
   export interface Links {
-    readonly design: $SingleLinkAccessor<VesselDesign>;
-    readonly powertrainAssemblies: PowertrainAssembly.ObjectSet;
-    readonly producingCell: $SingleLinkAccessor<ShipyardCell>;
+    readonly parentCell: $SingleLinkAccessor<ShipyardCell>;
+    readonly parentDesign: $SingleLinkAccessor<VesselDesign>;
   }
 
   export interface Props {
@@ -46,6 +46,12 @@ export namespace GrandBlock {
      *   display name: 'BlockId'
      */
     readonly blockId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,9 +79,15 @@ export namespace GrandBlock {
     /**
      *   property status: active
      *
-     *   display name: 'FabricationDate'
+     *   display name: 'FabricatedAt'
      */
-    readonly fabricationDate: $PropType['timestamp'] | undefined;
+    readonly fabricatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'FabricationStage'
+     */
+    readonly fabricationStage: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -85,15 +97,21 @@ export namespace GrandBlock {
     /**
      *   property status: active
      *
-     *   display name: 'IsDecarbonizationCertified'
+     *   display name: 'NdtInspectionPassed'
      */
-    readonly isDecarbonizationCertified: $PropType['boolean'] | undefined;
+    readonly ndtInspectionPassed: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NdtPassRate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly ndtPassRate: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,12 +130,6 @@ export namespace GrandBlock {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WeldSeamCount'
-     */
-    readonly weldSeamCount: $PropType['integer'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -148,7 +160,7 @@ export interface GrandBlock extends $ObjectTypeDefinition {
     strictProps: GrandBlock.StrictProps;
     requiredProps: 'entityId';
     apiName: 'GrandBlock';
-    description: 'A modular steel block assembly unit produced during shipyard construction, forming a primary structural segment of the vessel hull.';
+    description: 'A modular steel grand-block assembly unit fabricated in the shipyard cell for later hull integration.';
     displayName: 'Grand Block';
     icon: {
       type: 'blueprint';
@@ -157,15 +169,14 @@ export interface GrandBlock extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      design: $ObjectMetadata.Link<VesselDesign, false>;
-      powertrainAssemblies: $ObjectMetadata.Link<PowertrainAssembly, true>;
-      producingCell: $ObjectMetadata.Link<ShipyardCell, false>;
+      parentCell: $ObjectMetadata.Link<ShipyardCell, false>;
+      parentDesign: $ObjectMetadata.Link<VesselDesign, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -177,6 +188,12 @@ export interface GrandBlock extends $ObjectTypeDefinition {
        *   display name: 'BlockId'
        */
       blockId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,9 +221,15 @@ export interface GrandBlock extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FabricationDate'
+       *   display name: 'FabricatedAt'
        */
-      fabricationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      fabricatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'FabricationStage'
+       */
+      fabricationStage: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,15 +239,21 @@ export interface GrandBlock extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsDecarbonizationCertified'
+       *   display name: 'NdtInspectionPassed'
        */
-      isDecarbonizationCertified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ndtInspectionPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NdtPassRate'
+       *   display name: 'OntologyVerificationState'
        */
-      ndtPassRate: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,12 +272,6 @@ export interface GrandBlock extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WeldSeamCount'
-       */
-      weldSeamCount: $PropertyDef<'integer', 'nullable', 'single'>;
     };
     rid: 'ri.GrandBlock';
     status: 'ACTIVE';

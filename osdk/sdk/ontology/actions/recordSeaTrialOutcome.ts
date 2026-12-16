@@ -11,11 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace recordSeaTrialOutcome {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    autonomyEngagementRate: {
-      displayName: 'AutonomyEngagementRate';
+    autonomyEngaged: {
+      displayName: 'AutonomyEngaged';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'boolean';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -32,7 +38,7 @@ export namespace recordSeaTrialOutcome {
     energyConsumedKwh: {
       displayName: 'EnergyConsumedKwh';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'double';
     };
     entityId: {
@@ -53,16 +59,22 @@ export namespace recordSeaTrialOutcome {
       nullable: false;
       type: 'string';
     };
-    isTrialPassed: {
-      displayName: 'IsTrialPassed';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    trialDate: {
-      displayName: 'TrialDate';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    trialCompletedAt: {
+      displayName: 'TrialCompletedAt';
+      multiplicity: false;
+      nullable: true;
       type: 'timestamp';
     };
     trialId: {
@@ -92,16 +104,18 @@ export namespace recordSeaTrialOutcome {
   };
 
   /**
-   * Logs voyage energy metrics and autonomy engagement data from a completed sea trial.
+   * Records the final outcome of a sea trial including energy consumption, voyage distance, and autonomy engagement status.
    */
   export interface Params {
-    readonly autonomyEngagementRate?: ActionParam.PrimitiveType<'double'> | null;
+    readonly autonomyEngaged?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly energyConsumedKwh?: ActionParam.PrimitiveType<'double'> | null;
+    readonly energyConsumedKwh: ActionParam.PrimitiveType<'double'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
@@ -109,9 +123,11 @@ export namespace recordSeaTrialOutcome {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isTrialPassed?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly trialDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly trialCompletedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly trialId: ActionParam.PrimitiveType<'string'>;
 
@@ -125,7 +141,7 @@ export namespace recordSeaTrialOutcome {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Logs voyage energy metrics and autonomy engagement data from a completed sea trial.
+     * Records the final outcome of a sea trial including energy consumption, voyage distance, and autonomy engagement status.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: recordSeaTrialOutcome.Params,
@@ -140,21 +156,23 @@ export namespace recordSeaTrialOutcome {
 }
 
 /**
- * Logs voyage energy metrics and autonomy engagement data from a completed sea trial.
+ * Records the final outcome of a sea trial including energy consumption, voyage distance, and autonomy engagement status.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} [autonomyEngagementRate]
+ * @param {ActionParam.PrimitiveType<"boolean">} [autonomyEngaged]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"double">} [energyConsumedKwh]
+ * @param {ActionParam.PrimitiveType<"double">} energyConsumedKwh
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isTrialPassed]
- * @param {ActionParam.PrimitiveType<"timestamp">} trialDate
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [trialCompletedAt]
  * @param {ActionParam.PrimitiveType<"string">} trialId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -163,7 +181,7 @@ export namespace recordSeaTrialOutcome {
 export interface recordSeaTrialOutcome extends ActionDefinition<recordSeaTrialOutcome.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recordSeaTrialOutcome';
-    description: 'Logs voyage energy metrics and autonomy engagement data from a completed sea trial.';
+    description: 'Records the final outcome of a sea trial including energy consumption, voyage distance, and autonomy engagement status.';
     displayName: 'Record Sea Trial Outcome';
     modifiedEntities: {
       SeaTrialRecord: {

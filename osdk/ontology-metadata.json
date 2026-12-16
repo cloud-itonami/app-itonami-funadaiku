@@ -2,7 +2,7 @@
   "actionTypes": {
     "approve-vessel-design": {
       "apiName": "approve-vessel-design",
-      "description": "Marks a vessel design as approved after passing charter gate review and conformance tests.",
+      "description": "Approves a vessel design artifact, setting designApproved to true and binding the validation digest for downstream fabrication.",
       "displayName": "Approve Vessel Design",
       "operations": [
         {
@@ -11,13 +11,31 @@
         }
       ],
       "parameters": {
-        "autonomyLevel": {
+        "autonomyClass": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "AutonomyLevel",
+          "displayName": "AutonomyClass",
+          "required": false,
+          "typeClasses": []
+        },
+        "beamMeters": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "BeamMeters",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -29,22 +47,22 @@
           "required": true,
           "typeClasses": []
         },
-        "deadweightTonnes": {
+        "designApproved": {
           "dataType": {
-            "type": "double"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "DeadweightTonnes",
-          "required": true,
+          "displayName": "DesignApproved",
+          "required": false,
           "typeClasses": []
         },
-        "designRevision": {
+        "designId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "DesignRevision",
-          "required": false,
+          "displayName": "DesignId",
+          "required": true,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -127,30 +145,30 @@
             }
           }
         },
-        "hullDesignId": {
+        "hullLengthMeters": {
           "dataType": {
-            "type": "string"
+            "type": "double"
           },
           "description": "",
-          "displayName": "HullDesignId",
+          "displayName": "HullLengthMeters",
           "required": true,
           "typeClasses": []
         },
-        "isApproved": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsApproved",
-          "required": false,
-          "typeClasses": []
-        },
-        "powertrainArchitecture": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PowertrainArchitecture",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -178,7 +196,7 @@
     },
     "audit-shipyard-cell-decarbonization": {
       "apiName": "audit-shipyard-cell-decarbonization",
-      "description": "Runs a decarbonization audit against the cell's production metrics and updates certification status.",
+      "description": "Performs a decarbonization audit on a shipyard cell, updating the audit score and timestamp.",
       "displayName": "Audit Shipyard Cell Decarbonization",
       "operations": [
         {
@@ -187,21 +205,39 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "capacityPerDay": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "CapacityPerDay",
+          "required": true,
+          "typeClasses": []
+        },
+        "cellFunction": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CellFunction",
+          "required": true,
+          "typeClasses": []
+        },
         "cellId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
           "displayName": "CellId",
-          "required": true,
-          "typeClasses": []
-        },
-        "cellType": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "CellType",
           "required": true,
           "typeClasses": []
         },
@@ -212,6 +248,15 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "decarbonizationAuditScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "DecarbonizationAuditScore",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -294,40 +339,31 @@
             }
           }
         },
-        "isActive": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsActive",
-          "required": false,
-          "typeClasses": []
-        },
-        "lastAuditDate": {
+        "lastAuditAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastAuditDate",
+          "displayName": "LastAuditAt",
           "required": false,
           "typeClasses": []
         },
-        "stateMachineVersion": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "StateMachineVersion",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "throughputRate": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ThroughputRate",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -354,7 +390,7 @@
     },
     "certify-grand-block-ndt": {
       "apiName": "certify-grand-block-ndt",
-      "description": "Records NDT inspection results and certifies the grand block for further assembly.",
+      "description": "Certifies that a grand block has passed non-destructive testing inspection, updating ndtInspectionPassed and advancing the fabrication stage.",
       "displayName": "Certify Grand Block NDT",
       "operations": [
         {
@@ -370,6 +406,15 @@
           "description": "",
           "displayName": "BlockId",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -426,12 +471,21 @@
             }
           }
         },
-        "fabricationDate": {
+        "fabricatedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "FabricationDate",
+          "displayName": "FabricatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "fabricationStage": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "FabricationStage",
           "required": true,
           "typeClasses": []
         },
@@ -470,21 +524,30 @@
             }
           }
         },
-        "isDecarbonizationCertified": {
+        "ndtInspectionPassed": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsDecarbonizationCertified",
+          "displayName": "NdtInspectionPassed",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "ndtPassRate": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "NdtPassRate",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -494,7 +557,7 @@
           },
           "description": "",
           "displayName": "SteelMassTonnes",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -514,15 +577,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "weldSeamCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "WeldSeamCount",
-          "required": false,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.certify-grand-block-ndt",
@@ -530,7 +584,7 @@
     },
     "commission-fleet-vessel": {
       "apiName": "commission-fleet-vessel",
-      "description": "Commissiones a vessel into active fleet service after successful launch and trial completion.",
+      "description": "Commissiones a completed vessel into the active fleet, setting operationalStatus to active and recording the commissioning timestamp.",
       "displayName": "Commission Fleet Vessel",
       "operations": [
         {
@@ -539,21 +593,21 @@
         }
       ],
       "parameters": {
-        "classCertificationLevel": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ClassCertificationLevel",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
-        "commissioningDate": {
+        "commissionedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "CommissioningDate",
+          "displayName": "CommissionedAt",
           "required": true,
           "typeClasses": []
         },
@@ -566,13 +620,13 @@
           "required": true,
           "typeClasses": []
         },
-        "currentVoyageId": {
+        "decarbonizationVerified": {
           "dataType": {
-            "type": "string"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "CurrentVoyageId",
-          "required": true,
+          "displayName": "DecarbonizationVerified",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -655,12 +709,30 @@
             }
           }
         },
-        "totalEnergyKwh": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "TotalEnergyKwh",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "operationalStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OperationalStatus",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -691,13 +763,13 @@
           "required": true,
           "typeClasses": []
         },
-        "zeroEmissionVerified": {
+        "vesselName": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ZeroEmissionVerified",
-          "required": false,
+          "displayName": "VesselName",
+          "required": true,
           "typeClasses": []
         }
       },
@@ -706,7 +778,7 @@
     },
     "integrate-powertrain-assembly": {
       "apiName": "integrate-powertrain-assembly",
-      "description": "Completes powertrain integration and triggers certification workflow for the assembly.",
+      "description": "Records completion of powertrain integration into a vessel hull, setting integrationComplete to true.",
       "displayName": "Integrate Powertrain Assembly",
       "operations": [
         {
@@ -731,6 +803,15 @@
           "description": "",
           "displayName": "BatteryCapacityKwh",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -793,7 +874,7 @@
           },
           "description": "",
           "displayName": "FuelCellOutputKw",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "governanceStatus": {
@@ -831,31 +912,49 @@
             }
           }
         },
-        "integrationDate": {
+        "integratedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "IntegrationDate",
+          "displayName": "IntegratedAt",
           "required": false,
           "typeClasses": []
         },
-        "isCertified": {
+        "integrationComplete": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsCertified",
+          "displayName": "IntegrationComplete",
           "required": false,
           "typeClasses": []
         },
-        "solarCapacityKw": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "solarArrayKwp": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "SolarCapacityKw",
-          "required": true,
+          "displayName": "SolarArrayKwp",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -882,7 +981,7 @@
     },
     "record-sea-trial-outcome": {
       "apiName": "record-sea-trial-outcome",
-      "description": "Logs voyage energy metrics and autonomy engagement data from a completed sea trial.",
+      "description": "Records the final outcome of a sea trial including energy consumption, voyage distance, and autonomy engagement status.",
       "displayName": "Record Sea Trial Outcome",
       "operations": [
         {
@@ -891,12 +990,21 @@
         }
       ],
       "parameters": {
-        "autonomyEngagementRate": {
+        "autonomyEngaged": {
           "dataType": {
-            "type": "double"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "AutonomyEngagementRate",
+          "displayName": "AutonomyEngaged",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -924,7 +1032,7 @@
           },
           "description": "",
           "displayName": "EnergyConsumedKwh",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "entityId": {
@@ -998,22 +1106,31 @@
             }
           }
         },
-        "isTrialPassed": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsTrialPassed",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "trialDate": {
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "trialCompletedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "TrialDate",
-          "required": true,
+          "displayName": "TrialCompletedAt",
+          "required": false,
           "typeClasses": []
         },
         "trialId": {
@@ -1059,117 +1176,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-funadaiku under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "FleetVessel": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1178,11 +1287,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "trialRecord",
-          "cardinality": "ONE",
-          "displayName": "trialRecord",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SeaTrialRecord.sea-trial-record-commissioned-vessel.FleetVessel",
+          "apiName": "seaTrialRecords",
+          "cardinality": "MANY",
+          "displayName": "seaTrialRecords",
+          "linkTypeRid": "ri.FleetVessel.vessel-undergoes-sea-trial.SeaTrialRecord",
           "objectTypeApiName": "SeaTrialRecord",
           "status": "ACTIVE"
         }
@@ -1191,7 +1299,7 @@
         "aliases": [],
         "apiName": "FleetVessel",
         "datasources": [],
-        "description": "A commissioned zero-emission autonomous cargo vessel operating within the ITONAMI commons fleet.",
+        "description": "A commissioned zero-emission autonomous cargo vessel operating within the funadaiku fleet.",
         "displayName": "Fleet Vessel",
         "icon": {
           "color": "#2D72D2",
@@ -1201,24 +1309,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "classCertificationLevel": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ClassCertificationLevel",
-            "rid": "ri.FleetVessel.classCertificationLevel",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.FleetVessel.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "commissioningDate": {
+          "commissionedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "CommissioningDate",
-            "rid": "ri.FleetVessel.commissioningDate",
+            "displayName": "CommissionedAt",
+            "rid": "ri.FleetVessel.commissionedAt",
             "status": {
               "type": "active"
             },
@@ -1237,12 +1345,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "currentVoyageId": {
+          "decarbonizationVerified": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "CurrentVoyageId",
-            "rid": "ri.FleetVessel.currentVoyageId",
+            "displayName": "DecarbonizationVerified",
+            "rid": "ri.FleetVessel.decarbonizationVerified",
             "status": {
               "type": "active"
             },
@@ -1297,12 +1405,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "totalEnergyKwh": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "TotalEnergyKwh",
-            "rid": "ri.FleetVessel.totalEnergyKwh",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.FleetVessel.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "operationalStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OperationalStatus",
+            "rid": "ri.FleetVessel.operationalStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.FleetVessel.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1345,12 +1477,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "zeroEmissionVerified": {
+          "vesselName": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "ZeroEmissionVerified",
-            "rid": "ri.FleetVessel.zeroEmissionVerified",
+            "displayName": "VesselName",
+            "rid": "ri.FleetVessel.vesselName",
             "status": {
               "type": "active"
             },
@@ -1367,7 +1499,7 @@
     "GrandBlock": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1376,28 +1508,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "design",
+          "apiName": "parentDesign",
           "cardinality": "ONE",
-          "displayName": "design",
+          "displayName": "parentDesign",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.VesselDesign.vessel-design-contains-grand-block.GrandBlock",
+          "linkTypeRid": "ri.VesselDesign.design-contains-grand-block.GrandBlock",
           "objectTypeApiName": "VesselDesign",
           "status": "ACTIVE"
         },
         {
-          "apiName": "powertrainAssemblies",
-          "cardinality": "MANY",
-          "displayName": "powertrainAssemblies",
-          "linkTypeRid": "ri.GrandBlock.grand-block-hosts-powertrain-assembly.PowertrainAssembly",
-          "objectTypeApiName": "PowertrainAssembly",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "producingCell",
+          "apiName": "parentCell",
           "cardinality": "ONE",
-          "displayName": "producingCell",
+          "displayName": "parentCell",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ShipyardCell.shipyard-cell-produces-grand-block.GrandBlock",
+          "linkTypeRid": "ri.ShipyardCell.shipyard-cell-produces-block.GrandBlock",
           "objectTypeApiName": "ShipyardCell",
           "status": "ACTIVE"
         }
@@ -1406,7 +1530,7 @@
         "aliases": [],
         "apiName": "GrandBlock",
         "datasources": [],
-        "description": "A modular steel block assembly unit produced during shipyard construction, forming a primary structural segment of the vessel hull.",
+        "description": "A modular steel grand-block assembly unit fabricated in the shipyard cell for later hull integration.",
         "displayName": "Grand Block",
         "icon": {
           "color": "#2D72D2",
@@ -1422,6 +1546,18 @@
             },
             "displayName": "BlockId",
             "rid": "ri.GrandBlock.blockId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.GrandBlock.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1476,12 +1612,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "fabricationDate": {
+          "fabricatedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "FabricationDate",
-            "rid": "ri.GrandBlock.fabricationDate",
+            "displayName": "FabricatedAt",
+            "rid": "ri.GrandBlock.fabricatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "fabricationStage": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "FabricationStage",
+            "rid": "ri.GrandBlock.fabricationStage",
             "status": {
               "type": "active"
             },
@@ -1500,24 +1648,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isDecarbonizationCertified": {
+          "ndtInspectionPassed": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsDecarbonizationCertified",
-            "rid": "ri.GrandBlock.isDecarbonizationCertified",
+            "displayName": "NdtInspectionPassed",
+            "rid": "ri.GrandBlock.ndtInspectionPassed",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "ndtPassRate": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "NdtPassRate",
-            "rid": "ri.GrandBlock.ndtPassRate",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.GrandBlock.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.GrandBlock.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1559,18 +1719,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "weldSeamCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "WeldSeamCount",
-            "rid": "ri.GrandBlock.weldSeamCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.GrandBlock",
@@ -1582,7 +1730,7 @@
     "PowertrainAssembly": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1591,20 +1739,21 @@
       },
       "linkTypes": [
         {
-          "apiName": "hostBlock",
+          "apiName": "parentDesign",
           "cardinality": "ONE",
-          "displayName": "hostBlock",
+          "displayName": "parentDesign",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.GrandBlock.grand-block-hosts-powertrain-assembly.PowertrainAssembly",
-          "objectTypeApiName": "GrandBlock",
+          "linkTypeRid": "ri.VesselDesign.design-specifies-powertrain.PowertrainAssembly",
+          "objectTypeApiName": "VesselDesign",
           "status": "ACTIVE"
         },
         {
-          "apiName": "seaTrialRecords",
-          "cardinality": "MANY",
-          "displayName": "seaTrialRecords",
-          "linkTypeRid": "ri.PowertrainAssembly.powertrain-assembly-validated-by-sea-trial.SeaTrialRecord",
-          "objectTypeApiName": "SeaTrialRecord",
+          "apiName": "parentCell",
+          "cardinality": "ONE",
+          "displayName": "parentCell",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ShipyardCell.shipyard-cell-integrates-powertrain.PowertrainAssembly",
+          "objectTypeApiName": "ShipyardCell",
           "status": "ACTIVE"
         }
       ],
@@ -1612,7 +1761,7 @@
         "aliases": [],
         "apiName": "PowertrainAssembly",
         "datasources": [],
-        "description": "Integrated powertrain unit combining wind-assist, solar PV, hydrogen fuel cell, LFP battery storage, and electric pod propulsion.",
+        "description": "A zero-emission powertrain unit combining wind-assist, solar PV, hydrogen fuel-cell, LFP battery, and electric pod propulsion.",
         "displayName": "Powertrain Assembly",
         "icon": {
           "color": "#2D72D2",
@@ -1640,6 +1789,18 @@
             },
             "displayName": "BatteryCapacityKwh",
             "rid": "ri.PowertrainAssembly.batteryCapacityKwh",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PowertrainAssembly.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1718,36 +1879,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "integrationDate": {
+          "integratedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "IntegrationDate",
-            "rid": "ri.PowertrainAssembly.integrationDate",
+            "displayName": "IntegratedAt",
+            "rid": "ri.PowertrainAssembly.integratedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isCertified": {
+          "integrationComplete": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsCertified",
-            "rid": "ri.PowertrainAssembly.isCertified",
+            "displayName": "IntegrationComplete",
+            "rid": "ri.PowertrainAssembly.integrationComplete",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "solarCapacityKw": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PowertrainAssembly.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PowertrainAssembly.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "solarArrayKwp": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "SolarCapacityKw",
-            "rid": "ri.PowertrainAssembly.solarCapacityKw",
+            "displayName": "SolarArrayKwp",
+            "rid": "ri.PowertrainAssembly.solarArrayKwp",
             "status": {
               "type": "active"
             },
@@ -1788,7 +1973,7 @@
     "SeaTrialRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1797,19 +1982,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "validatedAssembly",
+          "apiName": "parentVessel",
           "cardinality": "ONE",
-          "displayName": "validatedAssembly",
+          "displayName": "parentVessel",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.PowertrainAssembly.powertrain-assembly-validated-by-sea-trial.SeaTrialRecord",
-          "objectTypeApiName": "PowertrainAssembly",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "commissionedVessels",
-          "cardinality": "MANY",
-          "displayName": "commissionedVessels",
-          "linkTypeRid": "ri.SeaTrialRecord.sea-trial-record-commissioned-vessel.FleetVessel",
+          "linkTypeRid": "ri.FleetVessel.vessel-undergoes-sea-trial.SeaTrialRecord",
           "objectTypeApiName": "FleetVessel",
           "status": "ACTIVE"
         }
@@ -1818,7 +1995,7 @@
         "aliases": [],
         "apiName": "SeaTrialRecord",
         "datasources": [],
-        "description": "A recorded sea trial event capturing vessel performance, energy consumption, and autonomous navigation metrics during water testing.",
+        "description": "A governed record of a sea trial event documenting performance, energy consumption, and autonomy behavior.",
         "displayName": "Sea Trial Record",
         "icon": {
           "color": "#2D72D2",
@@ -1828,12 +2005,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "autonomyEngagementRate": {
+          "autonomyEngaged": {
             "dataType": {
-              "type": "double"
+              "type": "boolean"
             },
-            "displayName": "AutonomyEngagementRate",
-            "rid": "ri.SeaTrialRecord.autonomyEngagementRate",
+            "displayName": "AutonomyEngaged",
+            "rid": "ri.SeaTrialRecord.autonomyEngaged",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SeaTrialRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1912,24 +2101,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isTrialPassed": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsTrialPassed",
-            "rid": "ri.SeaTrialRecord.isTrialPassed",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SeaTrialRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "trialDate": {
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SeaTrialRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "trialCompletedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "TrialDate",
-            "rid": "ri.SeaTrialRecord.trialDate",
+            "displayName": "TrialCompletedAt",
+            "rid": "ri.SeaTrialRecord.trialCompletedAt",
             "status": {
               "type": "active"
             },
@@ -1994,7 +2195,7 @@
     "ShipyardCell": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2006,8 +2207,16 @@
           "apiName": "producedBlocks",
           "cardinality": "MANY",
           "displayName": "producedBlocks",
-          "linkTypeRid": "ri.ShipyardCell.shipyard-cell-produces-grand-block.GrandBlock",
+          "linkTypeRid": "ri.ShipyardCell.shipyard-cell-produces-block.GrandBlock",
           "objectTypeApiName": "GrandBlock",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "integratedAssemblies",
+          "cardinality": "MANY",
+          "displayName": "integratedAssemblies",
+          "linkTypeRid": "ri.ShipyardCell.shipyard-cell-integrates-powertrain.PowertrainAssembly",
+          "objectTypeApiName": "PowertrainAssembly",
           "status": "ACTIVE"
         }
       ],
@@ -2015,7 +2224,7 @@
         "aliases": [],
         "apiName": "ShipyardCell",
         "datasources": [],
-        "description": "A production cell within the shipyard facility responsible for a specific construction phase such as block fabrication, outfitting, or launch commissioning.",
+        "description": "A shipyard production cell responsible for a specific fabrication or integration process stage.",
         "displayName": "Shipyard Cell",
         "icon": {
           "color": "#2D72D2",
@@ -2025,6 +2234,42 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ShipyardCell.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "capacityPerDay": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "CapacityPerDay",
+            "rid": "ri.ShipyardCell.capacityPerDay",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "cellFunction": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CellFunction",
+            "rid": "ri.ShipyardCell.cellFunction",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "cellId": {
             "dataType": {
               "type": "string"
@@ -2037,24 +2282,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "cellType": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "CellType",
-            "rid": "ri.ShipyardCell.cellType",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.ShipyardCell.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "decarbonizationAuditScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "DecarbonizationAuditScore",
+            "rid": "ri.ShipyardCell.decarbonizationAuditScore",
             "status": {
               "type": "active"
             },
@@ -2109,48 +2354,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsActive",
-            "rid": "ri.ShipyardCell.isActive",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "lastAuditDate": {
+          "lastAuditAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastAuditDate",
-            "rid": "ri.ShipyardCell.lastAuditDate",
+            "displayName": "LastAuditAt",
+            "rid": "ri.ShipyardCell.lastAuditAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "stateMachineVersion": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "StateMachineVersion",
-            "rid": "ri.ShipyardCell.stateMachineVersion",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ShipyardCell.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "throughputRate": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "ThroughputRate",
-            "rid": "ri.ShipyardCell.throughputRate",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ShipyardCell.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2191,7 +2424,7 @@
     "VesselDesign": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2203,8 +2436,34 @@
           "apiName": "grandBlocks",
           "cardinality": "MANY",
           "displayName": "grandBlocks",
-          "linkTypeRid": "ri.VesselDesign.vessel-design-contains-grand-block.GrandBlock",
+          "linkTypeRid": "ri.VesselDesign.design-contains-grand-block.GrandBlock",
           "objectTypeApiName": "GrandBlock",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "powertrainAssemblies",
+          "cardinality": "MANY",
+          "displayName": "powertrainAssemblies",
+          "linkTypeRid": "ri.VesselDesign.design-specifies-powertrain.PowertrainAssembly",
+          "objectTypeApiName": "PowertrainAssembly",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.funadaiku-shipbuilding-to-repository-anchor.VesselDesign",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.funadaiku-shipbuilding-to-canonical-parent.VesselDesign",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -2212,7 +2471,7 @@
         "aliases": [],
         "apiName": "VesselDesign",
         "datasources": [],
-        "description": "A zero-emission autonomous cargo ship design specification including hull geometry, powertrain architecture, and autonomy system requirements.",
+        "description": "A governed vessel design artifact specifying hull geometry, powertrain topology, and autonomy class for a zero-emission cargo ship.",
         "displayName": "Vessel Design",
         "icon": {
           "color": "#2D72D2",
@@ -2222,12 +2481,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "autonomyLevel": {
+          "autonomyClass": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "AutonomyLevel",
-            "rid": "ri.VesselDesign.autonomyLevel",
+            "displayName": "AutonomyClass",
+            "rid": "ri.VesselDesign.autonomyClass",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "beamMeters": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "BeamMeters",
+            "rid": "ri.VesselDesign.beamMeters",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.VesselDesign.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2246,24 +2529,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "deadweightTonnes": {
+          "designApproved": {
             "dataType": {
-              "type": "double"
+              "type": "boolean"
             },
-            "displayName": "DeadweightTonnes",
-            "rid": "ri.VesselDesign.deadweightTonnes",
+            "displayName": "DesignApproved",
+            "rid": "ri.VesselDesign.designApproved",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "designRevision": {
+          "designId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "DesignRevision",
-            "rid": "ri.VesselDesign.designRevision",
+            "displayName": "DesignId",
+            "rid": "ri.VesselDesign.designId",
             "status": {
               "type": "active"
             },
@@ -2318,36 +2601,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "hullDesignId": {
+          "hullLengthMeters": {
             "dataType": {
-              "type": "string"
+              "type": "double"
             },
-            "displayName": "HullDesignId",
-            "rid": "ri.VesselDesign.hullDesignId",
+            "displayName": "HullLengthMeters",
+            "rid": "ri.VesselDesign.hullLengthMeters",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isApproved": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsApproved",
-            "rid": "ri.VesselDesign.isApproved",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.VesselDesign.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "powertrainArchitecture": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PowertrainArchitecture",
-            "rid": "ri.VesselDesign.powertrainArchitecture",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.VesselDesign.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2384,54 +2667,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "funadaikuShipbuildingGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "funadaikuShipbuildingGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.funadaiku-shipbuilding-to-repository-anchor.VesselDesign",
+          "objectTypeApiName": "VesselDesign",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "funadaikuShipbuildingDomainItems",
+          "cardinality": "MANY",
+          "displayName": "funadaikuShipbuildingDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.funadaiku-shipbuilding-to-canonical-parent.VesselDesign",
+          "objectTypeApiName": "VesselDesign",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiFunadaiku",
-    "description": "Zero-emission autonomous cargo shipbuilding domain covering vessel design, grand-block fabrication, powertrain integration, sea trials, and fleet commissioning.",
-    "displayName": "Funadaiku Shipwright Ontology",
+    "description": "Zero-emission autonomous cargo shipbuilding domain ontology covering vessel design, grand-block fabrication, powertrain integration, sea trials, and fleet commissioning for the funadaiku shipwright or",
+    "displayName": "Funadaiku Shipbuilding Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-funadaiku-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

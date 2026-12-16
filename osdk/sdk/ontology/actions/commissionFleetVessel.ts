@@ -11,14 +11,14 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace commissionFleetVessel {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    classCertificationLevel: {
-      displayName: 'ClassCertificationLevel';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    commissioningDate: {
-      displayName: 'CommissioningDate';
+    commissionedAt: {
+      displayName: 'CommissionedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
@@ -29,11 +29,11 @@ export namespace commissionFleetVessel {
       nullable: false;
       type: 'timestamp';
     };
-    currentVoyageId: {
-      displayName: 'CurrentVoyageId';
+    decarbonizationVerified: {
+      displayName: 'DecarbonizationVerified';
       multiplicity: false;
-      nullable: false;
-      type: 'string';
+      nullable: true;
+      type: 'boolean';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -59,11 +59,23 @@ export namespace commissionFleetVessel {
       nullable: false;
       type: 'string';
     };
-    totalEnergyKwh: {
-      displayName: 'TotalEnergyKwh';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
+    };
+    operationalStatus: {
+      displayName: 'OperationalStatus';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -83,25 +95,25 @@ export namespace commissionFleetVessel {
       nullable: false;
       type: 'string';
     };
-    zeroEmissionVerified: {
-      displayName: 'ZeroEmissionVerified';
+    vesselName: {
+      displayName: 'VesselName';
       multiplicity: false;
-      nullable: true;
-      type: 'boolean';
+      nullable: false;
+      type: 'string';
     };
   };
 
   /**
-   * Commissiones a vessel into active fleet service after successful launch and trial completion.
+   * Commissiones a completed vessel into the active fleet, setting operationalStatus to active and recording the commissioning timestamp.
    */
   export interface Params {
-    readonly classCertificationLevel?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly commissioningDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly commissionedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly currentVoyageId: ActionParam.PrimitiveType<'string'>;
+    readonly decarbonizationVerified?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -111,7 +123,11 @@ export namespace commissionFleetVessel {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly totalEnergyKwh?: ActionParam.PrimitiveType<'double'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly operationalStatus?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -119,13 +135,13 @@ export namespace commissionFleetVessel {
 
     readonly vesselId: ActionParam.PrimitiveType<'string'>;
 
-    readonly zeroEmissionVerified?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly vesselName: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Commissiones a vessel into active fleet service after successful launch and trial completion.
+     * Commissiones a completed vessel into the active fleet, setting operationalStatus to active and recording the commissioning timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: commissionFleetVessel.Params,
@@ -140,30 +156,32 @@ export namespace commissionFleetVessel {
 }
 
 /**
- * Commissiones a vessel into active fleet service after successful launch and trial completion.
+ * Commissiones a completed vessel into the active fleet, setting operationalStatus to active and recording the commissioning timestamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [classCertificationLevel]
- * @param {ActionParam.PrimitiveType<"timestamp">} commissioningDate
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} commissionedAt
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} currentVoyageId
+ * @param {ActionParam.PrimitiveType<"boolean">} [decarbonizationVerified]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"double">} [totalEnergyKwh]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [operationalStatus]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  * @param {ActionParam.PrimitiveType<"string">} vesselId
- * @param {ActionParam.PrimitiveType<"boolean">} [zeroEmissionVerified]
+ * @param {ActionParam.PrimitiveType<"string">} vesselName
  */
 export interface commissionFleetVessel extends ActionDefinition<commissionFleetVessel.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'commissionFleetVessel';
-    description: 'Commissiones a vessel into active fleet service after successful launch and trial completion.';
+    description: 'Commissiones a completed vessel into the active fleet, setting operationalStatus to active and recording the commissioning timestamp.';
     displayName: 'Commission Fleet Vessel';
     modifiedEntities: {
       FleetVessel: {
